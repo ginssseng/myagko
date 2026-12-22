@@ -1,0 +1,26 @@
+@use "colors" as *;
+@mixin container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4.444vw, 64px);
+    @media (max-width: 640px) {
+        padding-inline: 16px;
+    }
+}
+@mixin control {
+    border: 1px solid $divider;
+    min-height: 45px;
+    padding: 10px 12px;
+    background: $background;
+    color: $text;
+    width: 100%;
+    border-radius: 0;
+}
+@mixin heading($size: 72px) {
+    font-family: "Etude Noire", Arial, sans-serif;
+    font-weight: 700;
+    font-size: $size;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+}

@@ -1,0 +1,40 @@
+@use "@styles/colors" as *;
+@use "@styles/utils" as *;
+@use "@styles/adaptive" as *;
+.StateMessage {
+    text-align: center;
+    max-width: 680px;
+    padding: 72px 16px;
+    margin: 0 auto;
+    h1,
+    h2 {
+        @include heading(50px);
+    }
+    p {
+        font-size: 18px;
+        line-height: 1.5;
+        color: $muted;
+        margin: 24px auto;
+        max-width: 460px;
+    }
+    &__Actions {
+        margin-top: 32px;
+        > * {
+            min-width: 280px;
+        }
+    }
+    @include below(mobile) {
+        padding: 55px 8px;
+        h1,
+        h2 {
+            font-size: 38px;
+        }
+        p {
+            font-size: 15px;
+        }
+        &__Actions > * {
+            width: 100%;
+            min-width: 0;
+        }
+    }
+}

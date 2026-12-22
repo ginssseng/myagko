@@ -1,0 +1,32 @@
+@use "@styles/colors" as *;
+.Button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 23px;
+    background: $text;
+    border: 1px solid $text;
+    color: $white;
+    text-align: center;
+    font-weight: 700;
+    font-size: 15px;
+    transition:
+        background 0.15s,
+        color 0.15s;
+    &:hover:not(:disabled) {
+        background: $accent;
+        border-color: $accent;
+    }
+    &--Secondary {
+        color: $text;
+        background: transparent;
+        &:hover:not(:disabled) {
+            color: $white;
+        }
+    }
+    &--Full {
+        width: 100%;
+    }
+}

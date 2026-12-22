@@ -1,0 +1,223 @@
+@use "@styles/colors" as *;
+@use "@styles/utils" as *;
+@use "@styles/adaptive" as *;
+.CatalogPage {
+    padding-bottom: 30px;
+    &__Title {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        justify-content: space-between;
+        h1 {
+            @include heading(76px);
+        }
+        p {
+            color: $muted;
+            text-align: right;
+            font-size: 16px;
+        }
+    }
+    &__Categories {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 13px;
+        button {
+            min-width: 116px;
+            padding: 9px 16px;
+            border: 1px solid $divider;
+            background: transparent;
+            font-size: 14px;
+            &[aria-pressed="true"] {
+                color: $white;
+                background: $accent;
+                border-color: $accent;
+            }
+        }
+    }
+    &__Layout {
+        display: grid;
+        grid-template-columns: minmax(200px, 236px) minmax(0, 1fr);
+        gap: 32px;
+        margin-top: 36px;
+        align-items: start;
+    }
+    &__Filters {
+        margin-top: 44px;
+    }
+    &__Toolbar {
+        min-height: 36px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+    &__Count {
+        color: $muted;
+        font-size: 14px;
+        margin-right: auto;
+    }
+    &__Sort select {
+        background: transparent;
+        border: 0;
+        font-size: 14px;
+        padding: 6px 2px;
+        max-width: 210px;
+    }
+    &__VisuallyHidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    &__Views {
+        display: flex;
+        gap: 8px;
+        button {
+            border: 1px solid $divider;
+            background: transparent;
+            font-size: 14px;
+            min-height: 36px;
+            min-width: 118px;
+            padding: 5px 12px;
+            &[aria-pressed="true"] {
+                color: $white;
+                background: $accent;
+                border-color: $accent;
+            }
+        }
+    }
+    &__Products {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px 16px;
+        &--List {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+    }
+    &__Fit {
+        color: $accent;
+        font-size: 15px;
+        margin: 4px 0 14px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        button {
+            background: none;
+            border: 0;
+            font-size: 22px;
+            line-height: 1;
+        }
+    }
+    &__FilterButton {
+        display: none;
+    }
+    @include below(desktop) {
+        &__Layout {
+            grid-template-columns: 210px minmax(0, 1fr);
+            gap: 24px;
+        }
+        &__Products {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            &--List {
+                grid-template-columns: 1fr;
+            }
+        }
+    }
+    @include below(tablet) {
+        &__Layout {
+            display: block;
+            margin-top: 20px;
+        }
+        &__Filters {
+            display: none;
+            margin-top: 0;
+        }
+        &__FilterButton {
+            display: inline-flex;
+            min-height: 34px;
+            padding: 5px 15px;
+        }
+        &--FiltersOpen {
+            .CatalogPage__Header,
+            .CatalogPage__Results {
+                display: none;
+            }
+            .CatalogPage__Filters {
+                display: block;
+                padding-block: 4px 28px;
+            }
+        }
+        &__Title h1 {
+            font-size: 56px;
+        }
+    }
+    @include below(mobile) {
+        padding-top: 22px;
+        &__Header > nav:first-child {
+            display: none;
+        }
+        &__Title h1 {
+            font-size: 47px;
+        }
+        &__Title p {
+            display: none;
+        }
+        &__Categories {
+            gap: 4px;
+            flex-wrap: nowrap;
+            margin-top: 15px;
+            button {
+                flex: 1;
+                min-width: 0;
+                padding: 6px 5px;
+                font-size: 12px;
+            }
+        }
+        &__Layout {
+            margin-top: 12px;
+        }
+        &__Toolbar {
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        &__Count {
+            font-size: 12px;
+        }
+        &__Views {
+            gap: 8px;
+            margin-left: auto;
+            button {
+                min-width: 54px;
+                min-height: 34px;
+                font-size: 19px;
+                padding: 4px 10px;
+                span {
+                    display: none;
+                }
+            }
+        }
+        &__FilterButton {
+            font-size: 13px;
+            min-height: 34px;
+            padding-inline: 12px;
+        }
+        &__Sort {
+            order: 4;
+            width: 100%;
+            select {
+                font-size: 12px;
+                padding-left: 0;
+            }
+        }
+        &__Products {
+            gap: 22px 10px;
+            &--List {
+                gap: 12px;
+            }
+        }
+    }
+}

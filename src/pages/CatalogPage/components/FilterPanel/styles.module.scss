@@ -1,0 +1,174 @@
+@use "@styles/colors" as *;
+@use "@styles/utils" as *;
+@use "@styles/adaptive" as *;
+.FilterPanel {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+    &__Header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 13px;
+        border-bottom: 1px solid $divider;
+        h2 {
+            font-size: 20px;
+        }
+    }
+    &__Reset,
+    &__Close {
+        border: 0;
+        padding: 0;
+        background: transparent;
+        color: $muted;
+        font-size: 14px;
+        &:hover {
+            text-decoration: underline;
+            color: $text;
+        }
+    }
+    &__Close {
+        display: none;
+    }
+    fieldset {
+        margin: 0;
+        padding: 0 0 21px;
+        border: 0;
+        border-bottom: 1px solid $divider;
+        min-width: 0;
+    }
+    fieldset:last-of-type {
+        border: 0;
+        padding-bottom: 0;
+    }
+    legend {
+        margin-bottom: 13px;
+        padding: 0;
+        font-size: 15px;
+        font-weight: 700;
+    }
+    input:not([type="checkbox"]) {
+        @include control;
+        font-size: 14px;
+        min-height: 42px;
+    }
+    &__Check {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+        font-size: 14px;
+        cursor: pointer;
+        &:last-child {
+            margin-bottom: 0;
+        }
+        input {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            border: 1px solid $muted;
+            background: transparent;
+            flex: 0 0 18px;
+            display: grid;
+            place-items: center;
+            &:checked {
+                background: $accent;
+                border-color: $accent;
+                &::after {
+                    content: "✓";
+                    color: $white;
+                }
+            }
+        }
+    }
+    &__Price {
+        display: grid;
+        grid-template-columns: 1fr 1.05fr;
+        gap: 10px;
+    }
+    &__Hint {
+        color: $muted;
+        font-size: 13px;
+        margin-top: 9px;
+        line-height: 1.5;
+    }
+    &__Colors {
+        display: grid;
+        gap: 12px 8px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    &__Color {
+        border: 0;
+        background: none;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11px;
+        text-align: left;
+        min-width: 0;
+        span:first-child {
+            border: 1px solid $divider;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            flex: 0 0 20px;
+        }
+        &[aria-pressed="true"] {
+            font-weight: bold;
+            span:first-child {
+                outline: 1px solid $text;
+                outline-offset: 3px;
+            }
+        }
+    }
+    &__Error {
+        font-size: 13px;
+        color: $error;
+    }
+    &__MobileApply,
+    &__MobileReset {
+        display: none;
+    }
+    @include below(tablet) {
+        gap: 22px;
+        &__Header {
+            h2 {
+                @include heading(34px);
+                text-transform: uppercase;
+            }
+        }
+        &__Reset {
+            display: none;
+        }
+        &__Close {
+            display: block;
+            font-size: 28px;
+        }
+        &__Colors {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        &__Color {
+            flex-direction: column;
+            gap: 5px;
+            font-size: 11px;
+            span:first-child {
+                width: 34px;
+                height: 34px;
+                flex-basis: 34px;
+            }
+        }
+        &__MobileApply {
+            display: inline;
+        }
+        &__MobileReset {
+            display: inline-flex;
+        }
+        &__DesktopApply {
+            display: none;
+        }
+    }
+}

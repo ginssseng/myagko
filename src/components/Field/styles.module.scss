@@ -1,0 +1,22 @@
+@use "@styles/colors" as *;
+@use "@styles/utils" as *;
+.Field {
+    display: grid;
+    gap: 9px;
+    font-size: 15px;
+    input {
+        @include control;
+        min-height: 48px;
+    }
+    input[aria-invalid="true"] {
+        border-color: $error;
+    }
+    &__Error {
+        color: $error;
+        font-size: 13px;
+    }
+    &__Hint {
+        color: $muted;
+        font-size: 13px;
+    }
+}

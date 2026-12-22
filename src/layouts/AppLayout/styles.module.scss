@@ -1,0 +1,118 @@
+@use "@styles/colors" as *;
+@use "@styles/utils" as *;
+@use "@styles/adaptive" as *;
+.AppLayout {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    &__Main {
+        flex: 1;
+        @include container;
+    }
+    &__Skip {
+        position: fixed;
+        top: 12px;
+        left: 16px;
+        background: $text;
+        color: $white;
+        padding: 12px;
+        z-index: 20;
+        visibility: visible;
+        &:not(:focus) {
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+    }
+}
+.Header {
+    @include container;
+    &__Inner {
+        min-height: 90px;
+        border-bottom: 1px solid $divider;
+        display: grid;
+        grid-template-columns: 29.6% 1fr auto;
+        align-items: center;
+        gap: 16px;
+    }
+    &__Logo {
+        @include heading(34px);
+        width: fit-content;
+    }
+    &__Nav {
+        display: flex;
+        align-items: center;
+        gap: 48px;
+    }
+    &__Cart {
+        font-weight: 700;
+        white-space: nowrap;
+        justify-self: end;
+    }
+    a:hover {
+        color: $accent;
+    }
+    &__CountMobile {
+        display: none;
+    }
+    @include below(mobile) {
+        &__Inner {
+            min-height: 68px;
+            grid-template-columns: 1.25fr 1fr auto;
+            gap: 8px;
+            font-size: 14px;
+        }
+        &__Logo {
+            font-size: 26px;
+        }
+        &__Nav {
+            justify-content: center;
+        }
+        &__Fit,
+        &__CountDesktop {
+            display: none;
+        }
+        &__Cart {
+            font-weight: 400;
+        }
+        &__CountMobile {
+            display: inline;
+        }
+    }
+}
+.Footer {
+    @include container;
+    &__Inner {
+        min-height: 120px;
+        padding-block: 26px;
+        border-top: 1px solid $divider;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 22px;
+        text-align: right;
+        font-size: 14px;
+        color: $muted;
+    }
+    &__Logo {
+        @include heading(40px);
+        color: $text;
+    }
+    &__Note {
+        font-size: 12px;
+        margin-top: 10px;
+    }
+    @include below(mobile) {
+        &__Inner {
+            min-height: 150px;
+            flex-direction: column;
+            text-align: left;
+            gap: 14px;
+        }
+        &__Logo {
+            font-size: 28px;
+        }
+    }
+}

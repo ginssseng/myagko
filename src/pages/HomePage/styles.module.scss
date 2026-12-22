@@ -1,0 +1,169 @@
+@use "@styles/colors" as *;
+@use "@styles/utils" as *;
+@use "@styles/adaptive" as *;
+.HomePage {
+    padding-top: 32px;
+    padding-bottom: 32px;
+}
+.Hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+    gap: 25px;
+    margin-bottom: 20px;
+    &__Text {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        padding-bottom: 30px;
+    }
+    &__Eyebrow {
+        color: $muted;
+        font-size: 15px;
+        margin-bottom: 64px;
+    }
+    h1 {
+        @include heading(clamp(42px, 4.73vw, 68px));
+        margin-bottom: 40px;
+    }
+    &__Description {
+        font-size: 20px;
+        line-height: 1.5;
+        max-width: 493px;
+        margin-bottom: 27px;
+    }
+    &__MobileDescription {
+        display: none;
+    }
+    &__Action {
+        min-height: 58px;
+        min-width: 285px;
+    }
+    &__Image {
+        margin: 0;
+        align-self: start;
+        img {
+            width: 100%;
+            aspect-ratio: 757 / 533;
+            object-fit: cover;
+        }
+        figcaption {
+            margin-top: 9px;
+            color: $muted;
+            text-align: right;
+            font-size: 14px;
+        }
+    }
+    @include below(tablet) {
+        &__Eyebrow {
+            margin-bottom: 28px;
+        }
+        h1 {
+            margin-bottom: 24px;
+        }
+        &__Description {
+            font-size: 17px;
+        }
+        &__Action {
+            min-width: 0;
+        }
+    }
+    @include below(mobile) {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 32px;
+        &__Text {
+            display: contents;
+        }
+        &__Eyebrow,
+        &__Description {
+            display: none;
+        }
+        h1 {
+            font-size: clamp(32px, 8.6vw, 40px);
+            margin: 0;
+            max-width: 100%;
+        }
+        &__Break:first-child {
+            display: block;
+        }
+        &__Break:nth-child(2) {
+            display: none;
+        }
+        &__MobileDescription {
+            display: block;
+            color: $muted;
+            font-size: 15px;
+        }
+        &__Image {
+            grid-row: 3;
+            img {
+                aspect-ratio: 358 / 276;
+            }
+            figcaption {
+                display: none;
+            }
+        }
+        &__Action {
+            width: 100%;
+            min-height: 48px;
+            grid-row: 4;
+        }
+    }
+}
+.Popular {
+    margin-top: 36px;
+    &__Heading {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 14px;
+        h2 {
+            @include heading(46px);
+            span:nth-child(2) {
+                display: none;
+            }
+        }
+        a {
+            justify-self: end;
+            font-size: 15px;
+            font-weight: 700;
+            white-space: nowrap;
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+    &__Grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+    }
+    &__Mobile {
+        display: none;
+    }
+    @include below(mobile) {
+        margin-top: 32px;
+        &__Heading {
+            margin-bottom: 20px;
+            h2 {
+                font-size: 30px;
+                span:first-child {
+                    display: none;
+                }
+                span:nth-child(2) {
+                    display: inline;
+                }
+            }
+            a {
+                display: none;
+            }
+        }
+        &__Grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px 10px;
+        }
+        &__Mobile {
+            display: block;
+        }
+    }
+}

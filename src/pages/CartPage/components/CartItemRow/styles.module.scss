@@ -1,0 +1,115 @@
+@use "@styles/colors" as *;
+@use "@styles/adaptive" as *;
+.CartItemRow {
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: 30px;
+    border-block-end: 1px solid $divider;
+    padding: 24px 0 29px;
+    &__Image {
+        align-self: start;
+        img {
+            aspect-ratio: 280 / 210;
+            object-fit: cover;
+            width: 100%;
+        }
+    }
+    &__Info {
+        h2 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        p {
+            color: $muted;
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+    }
+    &__Actions {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 15px;
+        margin-top: 24px;
+    }
+    &__Quantity {
+        display: flex;
+        border: 1px solid $divider;
+        width: 128px;
+        height: 42px;
+        align-items: center;
+        justify-content: space-between;
+        button {
+            background: transparent;
+            border: 0;
+            width: 38px;
+            height: 100%;
+            font-size: 20px;
+        }
+        span {
+            font-size: 17px;
+        }
+    }
+    &__Price {
+        font-size: 22px;
+        justify-self: end;
+        white-space: nowrap;
+    }
+    &__Remove {
+        color: $muted;
+        background: transparent;
+        padding: 0;
+        border: 0;
+        justify-self: start;
+        font-size: 14px;
+        &:hover {
+            text-decoration: underline;
+            color: $text;
+        }
+    }
+    @include below(tablet) {
+        grid-template-columns: 35% minmax(0, 1fr);
+        gap: 16px;
+    }
+    @include below(mobile) {
+        grid-template-columns: 38% minmax(0, 1fr);
+        gap: 16px;
+        padding-top: 16px;
+        &__Image img {
+            aspect-ratio: 137 / 123;
+        }
+        &__Info h2 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        &__Info p {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        &__Dimensions {
+            display: none;
+        }
+        &__Actions {
+            gap: 12px 8px;
+            margin-top: 10px;
+            grid-template-columns: auto 1fr;
+        }
+        &__Price {
+            grid-column: 1 / -1;
+            grid-row: 1;
+            justify-self: start;
+            font-size: 18px;
+        }
+        &__Quantity {
+            width: 105px;
+            height: 38px;
+            button {
+                width: 32px;
+            }
+        }
+        &__Remove {
+            justify-self: end;
+            font-size: 13px;
+        }
+    }
+}

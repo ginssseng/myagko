@@ -1,0 +1,32 @@
+{
+    "trailingComma": "es5",
+    "tabWidth": 4,
+    "semi": false,
+    "singleQuote": false,
+    "printWidth": 100,
+    "plugins": ["@trivago/prettier-plugin-sort-imports"],
+    "importOrder": [
+        "<THIRD_PARTY_MODULES>",
+        "^@api/(.*)$",
+        "^@assets/(.*)$",
+        "^@components/(.*)$",
+        "^@constants/(.*)$",
+        "^@env/(.*)$",
+        "^@hooks/(.*)$",
+        "^@layouts/(.*)$",
+        "^@pages/(.*)$",
+        "^@router/(.*)$",
+        "^@stores/(.*)$",
+        "^@styles/(.*)$",
+        "^@/types/(.*)$",
+        "^@utils/(.*)$",
+        "^@/(.*)$",
+        "^\\.(?!.*\\.module\\.scss$)",
+        "^\\..*\\.module\\.scss$"
+    ],
+    "importOrderSeparation": true,
+    "importOrderSortSpecifiers": false,
+    "importOrderGroupNamespaceSpecifiers": true,
+    "importOrderSideEffects": false,
+    "importOrderParserPlugins": ["typescript", "jsx"]
+}

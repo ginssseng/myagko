@@ -1,0 +1,132 @@
+@use "@styles/colors" as *;
+@use "@styles/utils" as *;
+@use "@styles/adaptive" as *;
+.CheckoutForm {
+    display: grid;
+    grid-template-columns: minmax(0, 810fr) minmax(0, 452fr);
+    gap: 50px;
+    align-items: start;
+    &__Fields {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        h2 {
+            @include heading(30px);
+            margin-bottom: 20px;
+        }
+    }
+    &__Contacts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 26px;
+        > div:last-child {
+            grid-column: 1 / -1;
+        }
+    }
+    &__Delivery {
+        display: grid;
+        gap: 20px;
+    }
+    &__Consent {
+        margin-top: 6px;
+        font-size: 15px;
+        label {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+        }
+        input {
+            appearance: none;
+            flex: 0 0 20px;
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            border: 1px solid $accent;
+            display: grid;
+            place-items: center;
+            &:checked {
+                background: $accent;
+                &::after {
+                    content: "✓";
+                    color: $white;
+                }
+            }
+            &[aria-invalid="true"] {
+                border-color: $error;
+            }
+        }
+        p {
+            font-size: 13px;
+            color: $error;
+            margin-top: 9px;
+        }
+    }
+    &__Products {
+        display: grid;
+        gap: 20px;
+        margin-bottom: 24px;
+    }
+    &__Product {
+        display: grid;
+        grid-template-columns: 130px 1fr;
+        gap: 20px;
+        align-items: center;
+        img {
+            width: 100%;
+            aspect-ratio: 130 / 101;
+            object-fit: cover;
+        }
+        h3 {
+            font-size: 18px;
+        }
+        p {
+            color: $muted;
+            font-size: 15px;
+            margin: 9px 0;
+        }
+        strong {
+            font-size: 18px;
+        }
+    }
+    &__Note {
+        font-size: 13px;
+        color: $muted;
+        margin-top: 16px;
+    }
+    @include below(tablet) {
+        gap: 25px;
+        &__Contacts {
+            grid-template-columns: 1fr;
+            > div:last-child {
+                grid-column: auto;
+            }
+        }
+        &__Product {
+            grid-template-columns: 90px 1fr;
+            gap: 12px;
+        }
+    }
+    @include below(mobile) {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        &__Fields {
+            gap: 26px;
+            h2 {
+                font-size: 24px;
+                margin-bottom: 18px;
+            }
+        }
+        &__Contacts,
+        &__Delivery {
+            gap: 18px;
+        }
+        &__Consent {
+            font-size: 13px;
+            margin-top: 0;
+        }
+        &__Products {
+            display: none;
+        }
+    }
+}

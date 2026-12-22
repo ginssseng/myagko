@@ -1,0 +1,20 @@
+@use "@styles/utils" as *;
+@use "@styles/adaptive" as *;
+.CheckoutPage {
+    padding-bottom: 70px;
+    h1 {
+        @include heading(72px);
+        margin-bottom: 28px;
+    }
+    @include below(mobile) {
+        padding-top: 26px;
+        padding-bottom: 40px;
+        > nav {
+            display: none;
+        }
+        h1 {
+            font-size: clamp(28px, 9.2vw, 36px);
+            margin-bottom: 32px;
+        }
+    }
+}

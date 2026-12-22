@@ -1,0 +1,65 @@
+@use "@styles/colors" as *;
+@use "@styles/utils" as *;
+@use "@styles/adaptive" as *;
+.FitPanel {
+    background: $pale;
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: 1fr minmax(330px, 430px);
+    gap: 20px;
+    align-items: center;
+    min-height: 158px;
+    &__Text {
+        h2 {
+            @include heading(32px);
+            margin-bottom: 12px;
+        }
+        label {
+            font-size: 15px;
+        }
+    }
+    &__Form {
+        display: grid;
+        grid-template-columns: 1fr 1.09fr;
+        gap: 12px;
+        align-items: start;
+        input {
+            @include control;
+            min-height: 48px;
+        }
+        input[aria-invalid="true"] {
+            border-color: $error;
+        }
+    }
+    &__Hint,
+    &__Error {
+        color: $muted;
+        font-size: 12px;
+        grid-column: 1 / -1;
+    }
+    &__Error {
+        color: $error;
+    }
+    @include below(tablet) {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        &__Text {
+            h2 {
+                font-size: 26px;
+            }
+        }
+    }
+    @include below(mobile) {
+        padding: 18px 16px;
+        &__Text h2 {
+            font-size: 25px;
+        }
+        &__Form {
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+        }
+        &__Form button {
+            padding-inline: 13px;
+        }
+    }
+}

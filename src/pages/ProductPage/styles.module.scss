@@ -1,0 +1,260 @@
+@use "@styles/colors" as *;
+@use "@styles/utils" as *;
+@use "@styles/adaptive" as *;
+.ProductPage {
+    padding-bottom: 25px;
+    &__Main {
+        display: grid;
+        grid-template-columns: minmax(0, 740fr) minmax(0, 530fr);
+        gap: 42px;
+        align-items: start;
+    }
+    &__Info {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    &__Sub {
+        font-size: 15px;
+        color: $muted;
+        margin-bottom: 16px;
+    }
+    h1 {
+        @include heading(clamp(40px, 4.3vw, 62px));
+    }
+    &__Price {
+        font-size: 30px;
+        font-weight: 700;
+        margin-top: 20px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid $divider;
+    }
+    &__Description {
+        font-size: 18px;
+        line-height: 1.5;
+        margin-top: 20px;
+        margin-bottom: 24px;
+    }
+    &__Colors {
+        margin-bottom: 27px;
+        p {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        div {
+            display: flex;
+            gap: 14px;
+        }
+        button {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid $divider;
+            &[aria-pressed="true"] {
+                border: 1px solid $text;
+                outline: 1px solid $text;
+                outline-offset: 2px;
+            }
+        }
+    }
+    &__Add {
+        min-height: 59px;
+        margin-bottom: 21px;
+    }
+    &__Fit {
+        padding: 16px;
+        background: $pale;
+        h2 {
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 19px;
+            font-weight: 700;
+            color: $accent;
+        }
+    }
+    &__Fit &__FitError {
+        color: $error;
+    }
+    &__Bar {
+        background: #c9cdbd;
+        height: 7px;
+        margin: 13px 0 9px;
+        span {
+            display: block;
+            height: 100%;
+            background: $accent;
+        }
+    }
+    &__Bar &__BarError {
+        background: $error;
+    }
+    &__FitHint {
+        font-size: 12px;
+        color: $muted;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        a {
+            text-decoration: underline;
+        }
+    }
+    &__Dimensions {
+        border-block: 1px solid $divider;
+        padding-block: 18px;
+        margin-top: 24px;
+        h2 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        p {
+            font-size: 18px;
+        }
+    }
+    &__MobileDetails {
+        display: none;
+    }
+    &__Details {
+        display: grid;
+        grid-template-columns: minmax(0, 812fr) minmax(0, 457fr);
+        gap: 43px;
+        margin-top: 45px;
+        img {
+            width: 100%;
+            aspect-ratio: 812 / 445;
+            object-fit: cover;
+        }
+        h2 {
+            @include heading(42px);
+            margin-bottom: 32px;
+        }
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            border-top: 1px solid $divider;
+        }
+        li {
+            padding: 19px 0;
+            border-bottom: 1px solid $divider;
+            line-height: 1.4;
+            font-size: 16px;
+        }
+    }
+    &__Back {
+        display: inline-block;
+        margin-top: 28px;
+        text-decoration: underline;
+    }
+    @include below(tablet) {
+        &__Main {
+            gap: 24px;
+        }
+        &__Details {
+            gap: 24px;
+        }
+    }
+    @include below(mobile) {
+        padding-bottom: 32px;
+        &__Main {
+            display: block;
+        }
+        &__Info {
+            margin-top: 25px;
+        }
+        &__Sub {
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        h1 {
+            font-size: 43px;
+        }
+        &__Price {
+            border: 0;
+            padding: 0;
+            margin-top: 12px;
+            font-size: 25px;
+        }
+        &__Description {
+            display: none;
+        }
+        &__Colors {
+            margin-top: 22px;
+            margin-bottom: 24px;
+            button {
+                width: 36px;
+                height: 36px;
+            }
+        }
+        &__Add {
+            min-height: 52px;
+        }
+        &__Fit p {
+            font-size: 17px;
+        }
+        &__Dimensions {
+            h2 {
+                font-size: 15px;
+            }
+        }
+        &__MobileDetails {
+            display: block;
+            margin-top: 13px;
+            font-size: 15px !important;
+        }
+        &__Details {
+            display: none;
+        }
+    }
+}
+.Gallery {
+    &__Image {
+        width: 100%;
+        aspect-ratio: 740 / 525;
+        object-fit: cover;
+        background: $light;
+    }
+    &__Thumbnails {
+        display: flex;
+        gap: 14px;
+        margin-top: 18px;
+        button {
+            width: 112px;
+            height: 92px;
+            border: 1px solid transparent;
+            background: transparent;
+            padding: 0;
+            &[aria-pressed="true"] {
+                border-color: $text;
+            }
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+    }
+    p {
+        margin-top: 17px;
+        font-size: 13px;
+        color: $muted;
+    }
+    @include below(mobile) {
+        &__Image {
+            aspect-ratio: 358 / 296;
+        }
+        &__Thumbnails {
+            gap: 12px;
+            margin-top: 12px;
+            button {
+                width: 77px;
+                height: 64px;
+            }
+        }
+        p {
+            display: none;
+        }
+    }
+}

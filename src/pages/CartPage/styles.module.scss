@@ -1,0 +1,56 @@
+@use "@styles/colors" as *;
+@use "@styles/utils" as *;
+@use "@styles/adaptive" as *;
+.CartPage {
+    padding-bottom: 84px;
+    h1 {
+        @include heading(72px);
+    }
+    &__Count {
+        color: $muted;
+        font-size: 16px;
+        margin: 12px 0 20px;
+    }
+    &__Layout {
+        display: grid;
+        grid-template-columns: minmax(0, 810fr) minmax(0, 452fr);
+        gap: 26px 50px;
+        align-items: start;
+    }
+    &__Items {
+        border-top: 1px solid $divider;
+    }
+    &__Continue {
+        width: fit-content;
+        min-width: 270px;
+    }
+    @include below(tablet) {
+        &__Layout {
+            gap: 24px;
+        }
+    }
+    @include below(mobile) {
+        padding-top: 24px;
+        padding-bottom: 42px;
+        > nav {
+            display: none;
+        }
+        h1 {
+            font-size: 42px;
+        }
+        &__Count {
+            margin-top: 16px;
+        }
+        &__Layout {
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+        &__Items {
+            border-top: 0;
+        }
+        &__Continue {
+            width: 100%;
+            min-width: 0;
+        }
+    }
+}

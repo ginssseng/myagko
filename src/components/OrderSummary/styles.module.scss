@@ -1,0 +1,37 @@
+@use "@styles/colors" as *;
+@use "@styles/utils" as *;
+.OrderSummary {
+    padding: 20px;
+    background: $pale;
+    h2 {
+        @include heading(29px);
+        margin-bottom: 24px;
+    }
+    dl {
+        margin: 0 0 18px;
+        display: grid;
+        gap: 12px;
+    }
+    dl div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 15px;
+    }
+    dd {
+        margin: 0;
+        white-space: nowrap;
+    }
+    &__Total {
+        border-top: 1px solid $divider;
+        padding-top: 16px;
+        dt {
+            font-weight: 700;
+            font-size: 19px;
+        }
+        dd {
+            font-size: 22px;
+            font-weight: 700;
+        }
+    }
+}

@@ -1,0 +1,126 @@
+@use "@styles/colors" as *;
+@use "@styles/adaptive" as *;
+.ProductCard {
+    display: block;
+    min-width: 0;
+    &__Visual {
+        position: relative;
+        overflow: hidden;
+        background: $light;
+        aspect-ratio: 332 / 248;
+    }
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.25s;
+    }
+    &:hover img {
+        transform: scale(1.025);
+    }
+    &__Badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        min-width: 105px;
+        padding: 6px 12px;
+        text-align: center;
+        color: $white;
+        background: $accent;
+        font-size: 12px;
+    }
+    &__Info {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) max-content;
+        gap: 5px 8px;
+        padding-top: 12px;
+    }
+    &__Name {
+        font-family: Arial, sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+    }
+    &__Price {
+        font-size: 18px;
+        white-space: nowrap;
+    }
+    &__Description,
+    &__Dimensions {
+        grid-column: 1 / -1;
+        color: $muted;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+    &--Featured {
+        .ProductCard__Visual {
+            aspect-ratio: 421 / 248;
+        }
+    }
+    &--List {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 24px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid $divider;
+        .ProductCard__Visual {
+            aspect-ratio: 220 / 142;
+        }
+        .ProductCard__Info {
+            align-content: start;
+            padding-top: 9px;
+        }
+    }
+    @include below(tablet) {
+        &__Name {
+            font-size: 17px;
+        }
+        &__Price {
+            font-size: 15px;
+        }
+    }
+    @include below(mobile) {
+        &__Visual {
+            aspect-ratio: 174 / 164;
+        }
+        &__Badge {
+            min-width: auto;
+            top: 7px;
+            left: 7px;
+            font-size: 11px;
+            padding: 5px 9px;
+        }
+        &__Info {
+            grid-template-columns: 1fr;
+            gap: 3px;
+            padding-top: 8px;
+        }
+        &__Name {
+            font-size: 16px;
+        }
+        &__Price {
+            font-size: 15px;
+        }
+        &__Description,
+        &__Dimensions {
+            font-size: 12px;
+        }
+        &--Featured .ProductCard__Visual {
+            aspect-ratio: 174 / 164;
+        }
+        &--List {
+            grid-template-columns: 130px 1fr;
+            gap: 14px;
+            padding-bottom: 10px;
+            .ProductCard__Visual {
+                aspect-ratio: 130 / 116;
+            }
+            .ProductCard__Info {
+                padding-top: 5px;
+            }
+            .ProductCard__Price {
+                grid-row: 4;
+                margin-top: 6px;
+            }
+        }
+    }
+}

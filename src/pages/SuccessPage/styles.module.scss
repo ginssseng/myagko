@@ -1,0 +1,9 @@
+@use "@styles/adaptive" as *;
+.SuccessPage {
+    min-height: 540px;
+    display: grid;
+    place-items: center;
+    @include below(mobile) {
+        min-height: 430px;
+    }
+}
