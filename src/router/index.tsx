@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router"
+import { createBrowserRouter, createHashRouter } from "react-router"
 
 import { getProducts } from "@api/products"
 
@@ -14,7 +14,10 @@ import { SuccessPage } from "@pages/SuccessPage"
 
 import { ErrorState, LoadingState } from "./components/LoadState"
 
-export const router = createBrowserRouter([
+const createRouter =
+    import.meta.env.VITE_ROUTER_MODE === "hash" ? createHashRouter : createBrowserRouter
+
+export const router = createRouter([
     {
         id: "root",
         path: "/",

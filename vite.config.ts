@@ -18,6 +18,7 @@ const folders = [
 
 export default defineConfig({
     plugins: [react()],
+    base: `${process.env.PAGES_BASE_PATH ?? ""}/`,
     resolve: {
         alias: {
             "@": fileURLToPath(new URL("./src", import.meta.url)),

@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import { Link, Outlet, useLocation } from "react-router"
 
 import { useCart } from "@hooks/useCart"
@@ -8,6 +8,13 @@ import styles from "./styles.module.scss"
 export const AppLayout = () => {
     const { count } = useCart()
     const { pathname, hash } = useLocation()
+    const mainRef = useRef<HTMLElement>(null)
+
+    const handleSkip = (event: React.MouseEvent<HTMLAnchorElement>) => {
+        event.preventDefault()
+        mainRef.current?.focus()
+        mainRef.current?.scrollIntoView()
+    }
     useEffect(() => {
         if (hash) {
             document.getElementById(hash.slice(1))?.scrollIntoView()
@@ -17,7 +24,7 @@ export const AppLayout = () => {
     }, [pathname, hash])
     return (
         <div className={styles.AppLayout}>
-            <a className={styles.AppLayout__Skip} href="#main">
+            <a className={styles.AppLayout__Skip} href="#main" onClick={handleSkip}>
                 Перейти к содержимому
             </a>
             <header className={styles.Header}>
@@ -41,7 +48,7 @@ export const AppLayout = () => {
                     </Link>
                 </div>
             </header>
-            <main className={styles.AppLayout__Main} id="main">
+            <main className={styles.AppLayout__Main} id="main" ref={mainRef} tabIndex={-1}>
                 <Outlet />
             </main>
             <footer className={styles.Footer}>
