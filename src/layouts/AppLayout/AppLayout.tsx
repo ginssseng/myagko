@@ -58,7 +58,6 @@ export const AppLayout = () => {
                     </Link>
                     <div>
                         <p>Диваны для вашего пространства</p>
-                        <p className={styles.Footer__Note}>Учебный проект · 2026</p>
                     </div>
                 </div>
             </footer>
