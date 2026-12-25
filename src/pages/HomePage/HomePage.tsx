@@ -35,7 +35,6 @@ export const HomePage = () => {
                 </div>
                 <figure className={styles.Hero__Image}>
                     <img src={hero} alt="Диван Облако в светлой гостиной" />
-                    <figcaption>Облако · букле · молочный</figcaption>
                 </figure>
             </section>
             <FitPanel />

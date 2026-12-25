@@ -19,7 +19,7 @@ export const SuccessPage = () => {
             <StateMessage
                 isPage
                 title="ЗАКАЗ ПРИНЯТ"
-                description="Спасибо! Это демонстрационное оформление. Оплата не списывается."
+                description="Спасибо! Мы скоро свяжемся для подтверждения заказа."
             >
                 <ButtonLink to="/catalog">Вернуться в каталог</ButtonLink>
             </StateMessage>
