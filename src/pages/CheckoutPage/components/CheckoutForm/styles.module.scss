@@ -56,11 +56,13 @@
                 border-color: $error;
             }
         }
-        p {
-            font-size: 13px;
-            color: $error;
-            margin-top: 9px;
-        }
+    }
+    &__ConsentMessage {
+        font-size: 13px;
+        line-height: 1.25;
+        min-block-size: 1lh;
+        color: $error;
+        margin-top: 9px;
     }
     &__Products {
         display: grid;

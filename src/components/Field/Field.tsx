@@ -7,11 +7,13 @@ type FieldProps = InputHTMLAttributes<HTMLInputElement> & {
     label: string
     error?: string
     hint?: string
+    descriptionLines?: 1 | 2
 }
-export const Field = ({ label, error, hint, id, ...props }: FieldProps) => {
+export const Field = ({ label, error, hint, descriptionLines = 1, id, ...props }: FieldProps) => {
     const generatedId = useId()
     const inputId = id ?? generatedId
     const descriptionId = `${inputId}-description`
+    const description = error || hint
     return (
         <div className={styles.Field}>
             <label htmlFor={inputId}>{label}</label>
@@ -19,16 +21,17 @@ export const Field = ({ label, error, hint, id, ...props }: FieldProps) => {
                 id={inputId}
                 {...props}
                 aria-invalid={Boolean(error)}
-                aria-describedby={error || hint ? descriptionId : undefined}
+                aria-describedby={description ? descriptionId : undefined}
             />
-            {error || hint ? (
+            {(props.required || description) && (
                 <span
                     id={descriptionId}
-                    className={error ? styles.Field__Error : styles.Field__Hint}
+                    className={styles.Field__Description}
+                    data-lines={descriptionLines}
                 >
-                    {error || hint}
+                    {description}
                 </span>
-            ) : null}
+            )}
         </div>
     )
 }

@@ -2,6 +2,7 @@
 @use "@styles/utils" as *;
 .Field {
     display: grid;
+    align-content: start;
     gap: 9px;
     font-size: 15px;
     input {
@@ -11,12 +12,16 @@
     input[aria-invalid="true"] {
         border-color: $error;
     }
-    &__Error {
-        color: $error;
-        font-size: 13px;
-    }
-    &__Hint {
+    &__Description {
         color: $muted;
         font-size: 13px;
+        line-height: 1.25;
+        min-block-size: 1lh;
+        &[data-lines="2"] {
+            min-block-size: 2lh;
+        }
+    }
+    input[aria-invalid="true"] + &__Description {
+        color: $error;
     }
 }

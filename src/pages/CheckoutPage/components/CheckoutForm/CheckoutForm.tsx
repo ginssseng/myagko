@@ -38,6 +38,7 @@ export const CheckoutForm = () => {
                             type="tel"
                             autoComplete="tel"
                             placeholder="+7 (___) ___-__-__"
+                            descriptionLines={2}
                             required
                             maxLength={25}
                             value={values.phone}
@@ -107,11 +108,13 @@ export const CheckoutForm = () => {
                         />
                         <span>Согласен на обработку персональных данных</span>
                     </label>
-                    {errors.consent && (
-                        <p id="consent-error" role="alert">
-                            {errors.consent}
-                        </p>
-                    )}
+                    <div className={styles.CheckoutForm__ConsentMessage}>
+                        {errors.consent && (
+                            <p id="consent-error" role="alert">
+                                {errors.consent}
+                            </p>
+                        )}
+                    </div>
                 </div>
             </div>
             <aside className={styles.CheckoutForm__Summary} aria-label="Сводка с заказом">
@@ -137,9 +140,6 @@ export const CheckoutForm = () => {
                         Оформить заказ
                     </Button>
                 </OrderSummary>
-                <p className={styles.CheckoutForm__Note}>
-                    Оплата в учебном проекте не производится.
-                </p>
             </aside>
         </form>
     )
